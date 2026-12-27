@@ -59,6 +59,7 @@ app.get('/api/health', (_req, res) => {
     status: dbReady ? 'ok' : 'waiting_for_db',
     dbConnected: dbReady && mongoose.connection.readyState === 1,
     dbError: dbReady ? null : lastDbError,
+    publicUrl: process.env.PUBLIC_URL || process.env.RENDER_EXTERNAL_URL || null,
     service: 'CivicPulse Backend (MongoDB)',
   });
 });
