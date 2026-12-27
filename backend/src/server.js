@@ -19,6 +19,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const app = express();
+app.set('trust proxy', 1);
 const server = http.createServer(app);
 
 let dbReady = false;
@@ -109,7 +110,7 @@ async function initDatabaseWithRetry() {
   }
 }
 
-server.listen(PORT, () => {
-  console.log(`CivicPulse backend listening on http://localhost:${PORT}`);
+server.listen(PORT, '0.0.0.0', () => {
+  console.log(`CivicPulse backend listening on http://0.0.0.0:${PORT}`);
   initDatabaseWithRetry();
 });

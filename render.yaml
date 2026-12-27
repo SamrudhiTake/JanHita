@@ -3,8 +3,9 @@ services:
     name: civicpulse
     runtime: node
     plan: free
-    buildCommand: npm --prefix backend install && npm --prefix frontend install && npm --prefix frontend run build
-    startCommand: npm --prefix backend start
+    healthCheckPath: /api/health
+    buildCommand: cd backend && npm install && cd ../frontend && npm install --include=dev && npm run build
+    startCommand: cd backend && npm start
     envVars:
       - key: NODE_ENV
         value: production
@@ -15,4 +16,4 @@ services:
       - key: JWT_SECRET
         generateValue: true
       - key: CLIENT_URL
-        sync: false
+        value: "*"
